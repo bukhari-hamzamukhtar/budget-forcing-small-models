@@ -1,0 +1,64 @@
+{
+ "title": "How Far Can Thinking Longer Go? Budget Forcing for Small Reasoning Models",
+ "summary": "s1 (Muennighoff et al., 2025) showed that a 32B model gets better at competition maths when budget forcing makes it think longer. We test the same control on 1.5B models on free Kaggle GPUs (200 MATH500 and 30 AIME 2024 problems), and we work on three limitations and open questions the paper lists. **Cutting thinking short works as in the paper**: MATH500 accuracy falls smoothly from 74.5% to 28% at 256 tokens. **Making the model think longer does not help, however it is done**: \"Wait\" (74.5% to 71.5%), rotating words (72%), a repetition penalty (65%), a model trained with reinforcement learning (also 71.5%), and our own method of extending only when the model is unsure (best 73.5%). The model's confidence in its answer is a strong warning sign, though: answers with confidence under 0.5 are right only 37% of the time, answers over 0.9 are right 97% of the time.",
+ "sections": [
+  {
+   "head": "4. Experiment A: does RL training make \"Wait\" work? (the paper's open question)",
+   "paras": ["The paper asks whether budget forcing extends better on a model trained with reinforcement learning (RL). DeepScaleR-1.5B-Preview is exactly R1-Distill-1.5B plus RL training, so the two models differ only in that training. We ran the same test on it."],
+   "table": [["MATH500", "R1-Distill-1.5B", "DeepScaleR-1.5B (+ RL)"],
+             ["mean thinking tokens (no cut)", "3,126", "2,455"],
+             ["ends its thinking by itself", "68%", "86%"],
+             ["accuracy, no cut", "74.5%", "74.5%"],
+             ["accuracy, cut at 2,048 / 4,096", "70.5% / 73.5%", "72.0% / 75.5%"],
+             ["+ 3 \"Wait\"s", "71.5%", "71.5%"],
+             ["answers fixed / broken by the Waits", "4 / 10", "4 / 10"],
+             ["AIME 2024, no cut", "20%", "20%"]],
+   "widths": [0.44, 0.28, 0.28],
+   "image": "results/models.png",
+   "image_width": 0.72,
+   "caption": "Figure 2. Accuracy against thinking length for both models: cutting the thinking short (circles) and adding \"Wait\" (squares).",
+   "after": ["**Answer:** RL training made the model more efficient (the same accuracy with 21% less thinking), but it did not make \"Wait\" useful. Both models lose 3 points and break more answers than they fix. At this size, RL teaches the model to stop at the right time, not to make good use of extra time."]
+  },
+  {
+   "head": "5. Experiment B: other ways to think longer, and our \"only when unsure\" idea",
+   "paras": ["The paper lists two limits of forcing more thinking: gains flatten out, and the model can fall into repetitive loops. It suggests, without testing, rotating words instead of \"Wait\" and a repetition penalty. We tested both on R1-Distill. **Our idea:** section 3 showed that \"Wait\" mostly breaks answers that were already right, so we read the model's confidence in each answer (the probability of the answer tokens) and extend only while it is below a threshold. Because decoding is greedy, every threshold from 0.3 to 0.99 is computed from one run."],
+   "table": [["MATH500, extend 3 times", "accuracy", "mean thinking tokens", "fixed / broken"],
+             ["no extension", "74.5%", "3,126", ""],
+             ["\"Wait\" (paper)", "71.5%", "6,858", "4 / 10"],
+             ["\"Wait\", \"Hmm\", \"Alternatively\" (suggested)", "72.0%", "5,562", "4 / 9"],
+             ["\"Wait\" + frequency penalty 0.3 (suggested)", "65.0%", "4,767", "6 / 25"],
+             ["\"Wait\" only when confidence < 0.3 (ours)", "72.5%", "3,488", ""],
+             ["rotating words only when confidence < 0.3 (ours)", "73.5%", "3,368", ""]],
+   "widths": [0.46, 0.14, 0.22, 0.18],
+   "image": "results/variants.png",
+   "caption": "Figure 3. Left: the three ways of extending, 0 to 3 times. Right: extending only while the model's confidence is below a threshold (0.3 to 0.99). Dashed line: no extension.",
+   "after": []
+  },
+  {
+   "head": "Is confidence a good warning sign?",
+   "paras": [],
+   "table": [["confidence in the first answer", "R1-Distill: problems, right", "DeepScaleR: problems, right"],
+             ["under 0.5", "68, 37%", "55, 36%"],
+             ["0.5 to 0.9", "54, 89%", "35, 69%"],
+             ["0.9 to 0.99", "72, 99%", "96, 97%"],
+             ["over 0.99", "6, 83%", "14, 86%"]],
+   "widths": [0.4, 0.3, 0.3],
+   "image": "results/confidence.png",
+   "image_width": 0.7,
+   "caption": "Figure 4. How often the first answer is right, by the model's confidence in it (MATH500).",
+   "after": []
+  }
+ ],
+ "findings_head": "6. What we found",
+ "findings": [
+  "**Cutting thinking short works and is predictable**, about 13 points per halving of the budget, with the loss mostly on hard problems (level 5: 54% to 10%). This half of budget forcing transfers to small models and is a useful way to control cost.",
+  "**Making these models think longer does not help**, whichever way we tried. \"Wait\" and rotating words lose 2 to 3 points; the repetition penalty loses 9.5 because maths has to repeat numbers and symbols. RL training (experiment A) makes the model more efficient but not better at using extra time. In the paper, \"Wait\" raised the 32B model's AIME 2024 score from about 50% to 57%; that gain needs either a larger model or the paper's training on careful self-checking.",
+  "**Gating by confidence protects right answers but cannot fix wrong ones.** It keeps most of the cost saving, but the unsure answers it extends are rarely repaired: the model cannot fix what it does not know.",
+  "**The useful new result is the confidence signal.** It comes for free with the answer. If R1-Distill answers only when its confidence is at least 0.5, it answers 66% of the problems and gets 94% of those right (89% on 72.5% for DeepScaleR). That is a cheap way to know when to hand a problem to a bigger model or a person."
+ ],
+ "limitations_head": "7. Limitations",
+ "limitations": [
+  "200 of the 500 MATH500 problems and 30 AIME problems, so AIME intervals are wide. A first run on all 500 with longer caps was too slow on T4s (about 35 tokens per second per answer at long length) and was stopped after 8 hours. Greedy decoding only (the model card suggests temperature 0.6). The 6,144-token cap is below what AIME needs, so AIME results are limited by the cap. Only two 1.5B models: the paper's effect may appear somewhere between 1.5B and 32B. We did not do the optional fine-tuning on s1K. Two runs of the same setup agreed to within one problem, from rounding in half precision."
+ ],
+ "files": "Code and all numbers: budget_forcing.py, analyze_nlp.py, compare_nlp.py, kaggle_cell.txt, results_r1/summary.json, results_dsr/summary.json."
+}

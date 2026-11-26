@@ -1,0 +1,17 @@
+# The one Kaggle notebook cell used for the runs (Settings: GPU T4 x2, Internet on).
+# budget_forcing.py and analyze_nlp.py are attached as a private dataset.
+# Run it with "Save Version > Save & Run All (Commit)" so it keeps going without the browser.
+#
+# Version 2 (first results): DeepSeek-R1-Distill-Qwen-1.5B, variants "wait" only.
+# Version 3 (this cell): experiment A, DeepScaleR-1.5B (same model plus reinforcement learning),
+# then experiment B, R1-Distill again with three kinds of extension and answer confidences.
+# Settings for all: first 200 MATH500 problems + 30 AIME 2024, greedy, thinking cap 6,144,
+# 8,192 with extensions, 3 extensions. Results are saved after every stage, and a STAGE line
+# with the score goes to the log after every stage.
+
+!nvidia-smi -L && cp $(find /kaggle/input -name *.py) /kaggle/working/ && ls /kaggle/working
+!pip -q install vllm math-verify 2>&1 | tail -3
+import subprocess, os
+os.chdir('/kaggle/working')
+RUNS = [('agentica-org/DeepScaleR-1.5B-Preview', 'results_dsr', 'wait'), ('deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B', 'results_r1', 'wait,rotate,wait_freqpen')]
+for model, out, variants in RUNS: ps = [subprocess.Popen(f'CUDA_VISIBLE_DEVICES={i} python budget_forcing.py --model {model} --out {out} --shard {i} --nshards 2 --math-n 200 --cap 6144 --cap-total 8192 --waits 3 --variants {variants}', shell=True) for i in range(2)]; print([p.wait() for p in ps]); subprocess.run(f'python analyze_nlp.py --out {out} --print', shell=True)

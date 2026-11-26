@@ -1,0 +1,566 @@
+{
+ "_source": "Kaggle 2x T4, version 3, experiment A: agentica-org/DeepScaleR-1.5B-Preview, analyze_nlp.py --print, copied from the notebook log, rounded to 2 decimals. First 200 MATH500 + 30 AIME 2024, greedy, cap 6,144 / 8,192, 3 Waits.",
+ "MATH500": {
+  "n": 200,
+  "ended_by_itself_pct": 85.5,
+  "natural_think_tokens_mean": 2454.93,
+  "budget": {
+   "256": {
+    "acc_ci": [
+     29.5,
+     23,
+     35.5
+    ],
+    "think_tokens_mean": 256
+   },
+   "512": {
+    "acc_ci": [
+     44,
+     37,
+     50.51
+    ],
+    "think_tokens_mean": 510.28
+   },
+   "1024": {
+    "acc_ci": [
+     62,
+     55,
+     68.5
+    ],
+    "think_tokens_mean": 943.89
+   },
+   "2048": {
+    "acc_ci": [
+     72,
+     65.5,
+     78
+    ],
+    "think_tokens_mean": 1494.43
+   },
+   "4096": {
+    "acc_ci": [
+     75.5,
+     69.5,
+     81.5
+    ],
+    "think_tokens_mean": 2091.07
+   },
+   "6144": {
+    "acc_ci": [
+     74.5,
+     68.5,
+     80
+    ],
+    "think_tokens_mean": 2454.93
+   }
+  },
+  "wait": {
+   "0": {
+    "acc_ci": [
+     74.5,
+     68.5,
+     80.5
+    ],
+    "think_tokens_mean": 2454.93
+   },
+   "1": {
+    "acc_ci": [
+     74.5,
+     68.5,
+     80.5
+    ],
+    "think_tokens_mean": 2875.38
+   },
+   "2": {
+    "acc_ci": [
+     74,
+     68,
+     80
+    ],
+    "think_tokens_mean": 3171.09
+   },
+   "3": {
+    "acc_ci": [
+     71.5,
+     65.5,
+     77.5
+    ],
+    "think_tokens_mean": 3523.85
+   }
+  },
+  "flips": {
+   "1": {
+    "wrong_to_right": 3,
+    "right_to_wrong": 3,
+    "wrong_to_other_wrong": 6,
+    "unchanged": 188
+   },
+   "2": {
+    "wrong_to_right": 1,
+    "right_to_wrong": 2,
+    "wrong_to_other_wrong": 3,
+    "unchanged": 194
+   },
+   "3": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 5,
+    "wrong_to_other_wrong": 2,
+    "unchanged": 193
+   }
+  },
+  "slope_pct_per_doubling": 14.77,
+  "by_level": {
+   "1": {
+    "n": 21,
+    "budget": {
+     "256": 52.38,
+     "512": 76.19,
+     "1024": 80.95,
+     "2048": 76.19,
+     "4096": 76.19,
+     "6144": 76.19
+    },
+    "wait": {
+     "0": 76.19,
+     "1": 76.19,
+     "2": 76.19,
+     "3": 76.19
+    }
+   },
+   "2": {
+    "n": 44,
+    "budget": {
+     "256": 40.91,
+     "512": 68.18,
+     "1024": 90.91,
+     "2048": 86.36,
+     "4096": 88.64,
+     "6144": 86.36
+    },
+    "wait": {
+     "0": 86.36,
+     "1": 88.64,
+     "2": 86.36,
+     "3": 81.82
+    }
+   },
+   "3": {
+    "n": 41,
+    "budget": {
+     "256": 39.02,
+     "512": 51.22,
+     "1024": 80.49,
+     "2048": 82.93,
+     "4096": 80.49,
+     "6144": 80.49
+    },
+    "wait": {
+     "0": 80.49,
+     "1": 80.49,
+     "2": 80.49,
+     "3": 80.49
+    }
+   },
+   "4": {
+    "n": 44,
+    "budget": {
+     "256": 13.64,
+     "512": 22.73,
+     "1024": 43.18,
+     "2048": 68.18,
+     "4096": 70.45,
+     "6144": 72.73
+    },
+    "wait": {
+     "0": 72.73,
+     "1": 72.73,
+     "2": 72.73,
+     "3": 68.18
+    }
+   },
+   "5": {
+    "n": 50,
+    "budget": {
+     "256": 16,
+     "512": 22,
+     "1024": 30,
+     "2048": 52,
+     "4096": 64,
+     "6144": 60
+    },
+    "wait": {
+     "0": 60,
+     "1": 58,
+     "2": 58,
+     "3": 56
+    }
+   }
+  },
+  "variants": {
+   "wait": {
+    "steps": {
+     "0": {
+      "acc": 74.5,
+      "tokens": 2454.93
+     },
+     "1": {
+      "acc": 74.5,
+      "tokens": 2875.38
+     },
+     "2": {
+      "acc": 74,
+      "tokens": 3171.09
+     },
+     "3": {
+      "acc": 71.5,
+      "tokens": 3523.85
+     }
+    },
+    "fixed": 4,
+    "broken": 10,
+    "acc_ci_last": [
+     71.5,
+     65.49,
+     78
+    ]
+   }
+  },
+  "gated": {
+   "wait": [
+    {
+     "tau": 0.3,
+     "acc": 73.5,
+     "acc_ci": [
+      73.5,
+      67,
+      80
+     ],
+     "tokens": 2585.97,
+     "extended_pct": 17
+    },
+    {
+     "tau": 0.5,
+     "acc": 72,
+     "acc_ci": [
+      72,
+      65.5,
+      78
+     ],
+     "tokens": 2639.76,
+     "extended_pct": 27.5
+    },
+    {
+     "tau": 0.7,
+     "acc": 72,
+     "acc_ci": [
+      72,
+      66,
+      78.5
+     ],
+     "tokens": 2702.77,
+     "extended_pct": 35
+    },
+    {
+     "tau": 0.8,
+     "acc": 72,
+     "acc_ci": [
+      72,
+      66,
+      78
+     ],
+     "tokens": 2769.4,
+     "extended_pct": 38
+    },
+    {
+     "tau": 0.9,
+     "acc": 72,
+     "acc_ci": [
+      72,
+      66,
+      78
+     ],
+     "tokens": 2815.67,
+     "extended_pct": 45
+    },
+    {
+     "tau": 0.95,
+     "acc": 71.5,
+     "acc_ci": [
+      71.5,
+      65,
+      77.5
+     ],
+     "tokens": 2958.6,
+     "extended_pct": 56.5
+    },
+    {
+     "tau": 0.99,
+     "acc": 71.5,
+     "acc_ci": [
+      71.5,
+      65,
+      77.5
+     ],
+     "tokens": 3423.16,
+     "extended_pct": 93
+    }
+   ]
+  },
+  "confidence": {
+   "0.00-0.50": {
+    "n": 55,
+    "acc": 36.36
+   },
+   "0.50-0.90": {
+    "n": 35,
+    "acc": 68.57
+   },
+   "0.90-0.99": {
+    "n": 96,
+    "acc": 96.88
+   },
+   "0.99-1.00": {
+    "n": 14,
+    "acc": 85.71
+   }
+  }
+ },
+ "AIME24": {
+  "n": 30,
+  "ended_by_itself_pct": 30,
+  "natural_think_tokens_mean": 5491.3,
+  "budget": {
+   "256": {
+    "acc_ci": [
+     0,
+     0,
+     0
+    ],
+    "think_tokens_mean": 256
+   },
+   "512": {
+    "acc_ci": [
+     0,
+     0,
+     0
+    ],
+    "think_tokens_mean": 512
+   },
+   "1024": {
+    "acc_ci": [
+     3.33,
+     0,
+     10
+    ],
+    "think_tokens_mean": 1024
+   },
+   "2048": {
+    "acc_ci": [
+     3.33,
+     0,
+     10
+    ],
+    "think_tokens_mean": 2048
+   },
+   "4096": {
+    "acc_ci": [
+     23.33,
+     10,
+     40
+    ],
+    "think_tokens_mean": 3883.4
+   },
+   "6144": {
+    "acc_ci": [
+     20,
+     6.67,
+     33.33
+    ],
+    "think_tokens_mean": 5491.3
+   }
+  },
+  "wait": {
+   "0": {
+    "acc_ci": [
+     20,
+     6.67,
+     33.33
+    ],
+    "think_tokens_mean": 5491.3
+   },
+   "1": {
+    "acc_ci": [
+     20,
+     6.67,
+     33.33
+    ],
+    "think_tokens_mean": 5603.5
+   },
+   "2": {
+    "acc_ci": [
+     20,
+     6.67,
+     33.33
+    ],
+    "think_tokens_mean": 5664.53
+   },
+   "3": {
+    "acc_ci": [
+     20,
+     6.67,
+     36.67
+    ],
+    "think_tokens_mean": 5733.33
+   }
+  },
+  "flips": {
+   "1": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 0,
+    "wrong_to_other_wrong": 0,
+    "unchanged": 30
+   },
+   "2": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 0,
+    "wrong_to_other_wrong": 0,
+    "unchanged": 30
+   },
+   "3": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 0,
+    "wrong_to_other_wrong": 0,
+    "unchanged": 30
+   }
+  },
+  "slope_pct_per_doubling": 5.26,
+  "variants": {
+   "wait": {
+    "steps": {
+     "0": {
+      "acc": 20,
+      "tokens": 5491.3
+     },
+     "1": {
+      "acc": 20,
+      "tokens": 5603.5
+     },
+     "2": {
+      "acc": 20,
+      "tokens": 5664.53
+     },
+     "3": {
+      "acc": 20,
+      "tokens": 5733.33
+     }
+    },
+    "fixed": 0,
+    "broken": 0,
+    "acc_ci_last": [
+     20,
+     6.67,
+     36.67
+    ]
+   }
+  },
+  "gated": {
+   "wait": [
+    {
+     "tau": 0.3,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      33.33
+     ],
+     "tokens": 5491.3,
+     "extended_pct": 46.67
+    },
+    {
+     "tau": 0.5,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      33.33
+     ],
+     "tokens": 5491.3,
+     "extended_pct": 56.67
+    },
+    {
+     "tau": 0.7,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      36.67
+     ],
+     "tokens": 5513.17,
+     "extended_pct": 70
+    },
+    {
+     "tau": 0.8,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      36.67
+     ],
+     "tokens": 5513.17,
+     "extended_pct": 73.33
+    },
+    {
+     "tau": 0.9,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      36.67
+     ],
+     "tokens": 5513.17,
+     "extended_pct": 73.33
+    },
+    {
+     "tau": 0.95,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      33.42
+     ],
+     "tokens": 5513.17,
+     "extended_pct": 73.33
+    },
+    {
+     "tau": 0.99,
+     "acc": 20,
+     "acc_ci": [
+      20,
+      6.67,
+      36.67
+     ],
+     "tokens": 5637.63,
+     "extended_pct": 93.33
+    }
+   ]
+  },
+  "confidence": {
+   "0.00-0.50": {
+    "n": 17,
+    "acc": 0
+   },
+   "0.50-0.90": {
+    "n": 5,
+    "acc": 20
+   },
+   "0.90-0.99": {
+    "n": 6,
+    "acc": 66.67
+   },
+   "0.99-1.00": {
+    "n": 2,
+    "acc": 50
+   }
+  }
+ }
+}

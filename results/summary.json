@@ -1,0 +1,310 @@
+{
+ "_source": "Kaggle 2x T4 run (version 2), analyze_nlp.py --print, copied from the notebook log and rounded to 2 decimals. Settings: first 200 MATH500 problems + 30 AIME 2024, greedy, thinking cap 6,144, cap with Waits 8,192, up to 3 Waits.",
+ "MATH500": {
+  "n": 200,
+  "ended_by_itself_pct": 68.5,
+  "natural_think_tokens_mean": 3120.07,
+  "budget": {
+   "256": {
+    "acc_ci": [
+     28,
+     21.99,
+     34.01
+    ],
+    "think_tokens_mean": 256
+   },
+   "512": {
+    "acc_ci": [
+     46,
+     39.5,
+     52.5
+    ],
+    "think_tokens_mean": 511.75
+   },
+   "1024": {
+    "acc_ci": [
+     63,
+     55.99,
+     69
+    ],
+    "think_tokens_mean": 984.54
+   },
+   "2048": {
+    "acc_ci": [
+     70.5,
+     64,
+     76.51
+    ],
+    "think_tokens_mean": 1635.29
+   },
+   "4096": {
+    "acc_ci": [
+     73.5,
+     67,
+     79.5
+    ],
+    "think_tokens_mean": 2465.88
+   },
+   "6144": {
+    "acc_ci": [
+     74.5,
+     68.5,
+     80.5
+    ],
+    "think_tokens_mean": 3120.07
+   }
+  },
+  "wait": {
+   "0": {
+    "acc_ci": [
+     74.5,
+     68.5,
+     80.5
+    ],
+    "think_tokens_mean": 3120.07
+   },
+   "1": {
+    "acc_ci": [
+     73,
+     67,
+     79
+    ],
+    "think_tokens_mean": 4416.27
+   },
+   "2": {
+    "acc_ci": [
+     72,
+     65.5,
+     78
+    ],
+    "think_tokens_mean": 5733.8
+   },
+   "3": {
+    "acc_ci": [
+     72,
+     66,
+     78
+    ],
+    "think_tokens_mean": 6815.63
+   }
+  },
+  "flips": {
+   "1": {
+    "wrong_to_right": 2,
+    "right_to_wrong": 5,
+    "wrong_to_other_wrong": 5,
+    "unchanged": 188
+   },
+   "2": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 2,
+    "wrong_to_other_wrong": 5,
+    "unchanged": 193
+   },
+   "3": {
+    "wrong_to_right": 2,
+    "right_to_wrong": 2,
+    "wrong_to_other_wrong": 3,
+    "unchanged": 193
+   }
+  },
+  "slope_pct_per_doubling": 13.08,
+  "by_level": {
+   "1": {
+    "n": 21,
+    "budget": {
+     "256": 48,
+     "512": 67,
+     "1024": 81,
+     "2048": 81,
+     "4096": 81,
+     "6144": 86
+    },
+    "wait": {
+     "0": 86,
+     "1": 86,
+     "2": 81,
+     "3": 81
+    }
+   },
+   "2": {
+    "n": 44,
+    "budget": {
+     "256": 43,
+     "512": 73,
+     "1024": 86,
+     "2048": 89,
+     "4096": 89,
+     "6144": 89
+    },
+    "wait": {
+     "0": 89,
+     "1": 86,
+     "2": 86,
+     "3": 86
+    }
+   },
+   "3": {
+    "n": 41,
+    "budget": {
+     "256": 41,
+     "512": 59,
+     "1024": 83,
+     "2048": 80,
+     "4096": 83,
+     "6144": 83
+    },
+    "wait": {
+     "0": 83,
+     "1": 83,
+     "2": 83,
+     "3": 85
+    }
+   },
+   "4": {
+    "n": 44,
+    "budget": {
+     "256": 11,
+     "512": 27,
+     "1024": 55,
+     "2048": 64,
+     "4096": 70,
+     "6144": 70
+    },
+    "wait": {
+     "0": 70,
+     "1": 66,
+     "2": 64,
+     "3": 61
+    }
+   },
+   "5": {
+    "n": 50,
+    "budget": {
+     "256": 10,
+     "512": 20,
+     "1024": 26,
+     "2048": 48,
+     "4096": 52,
+     "6144": 54
+    },
+    "wait": {
+     "0": 54,
+     "1": 54,
+     "2": 54,
+     "3": 54
+    }
+   }
+  }
+ },
+ "AIME24": {
+  "n": 30,
+  "ended_by_itself_pct": 13.33,
+  "natural_think_tokens_mean": 5765.3,
+  "budget": {
+   "256": {
+    "acc_ci": [
+     0,
+     0,
+     0
+    ],
+    "think_tokens_mean": 256
+   },
+   "512": {
+    "acc_ci": [
+     0,
+     0,
+     0
+    ],
+    "think_tokens_mean": 512
+   },
+   "1024": {
+    "acc_ci": [
+     3.33,
+     0,
+     10
+    ],
+    "think_tokens_mean": 1024
+   },
+   "2048": {
+    "acc_ci": [
+     6.67,
+     0,
+     16.67
+    ],
+    "think_tokens_mean": 2037.43
+   },
+   "4096": {
+    "acc_ci": [
+     16.67,
+     3.33,
+     30
+    ],
+    "think_tokens_mean": 3968.23
+   },
+   "6144": {
+    "acc_ci": [
+     23.33,
+     10,
+     40
+    ],
+    "think_tokens_mean": 5765.3
+   }
+  },
+  "wait": {
+   "0": {
+    "acc_ci": [
+     23.33,
+     10,
+     40
+    ],
+    "think_tokens_mean": 5765.3
+   },
+   "1": {
+    "acc_ci": [
+     23.33,
+     10,
+     40
+    ],
+    "think_tokens_mean": 6110.93
+   },
+   "2": {
+    "acc_ci": [
+     23.33,
+     10,
+     40
+    ],
+    "think_tokens_mean": 6417.07
+   },
+   "3": {
+    "acc_ci": [
+     23.33,
+     10,
+     40
+    ],
+    "think_tokens_mean": 6417.07
+   }
+  },
+  "flips": {
+   "1": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 0,
+    "wrong_to_other_wrong": 0,
+    "unchanged": 30
+   },
+   "2": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 0,
+    "wrong_to_other_wrong": 0,
+    "unchanged": 30
+   },
+   "3": {
+    "wrong_to_right": 0,
+    "right_to_wrong": 0,
+    "wrong_to_other_wrong": 0,
+    "unchanged": 30
+   }
+  },
+  "slope_pct_per_doubling": 5.13
+ }
+}
